@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | Web Tech Development Co.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ================= 基础全局样式 ================= */
+        :root {
+            --primary-blue: #0f172a;
+            --accent-blue: #2563eb;
+            --light-blue: #eff6ff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --bg-color: #f8fafc;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ================= 顶部视觉区 ================= */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e293b 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-blue);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin: 0 0 15px 0;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin: 0 auto 20px;
+        }
+
+        .contact-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        .contact-badge a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        /* ================= 内容容器与网格 ================= */
+        .container {
+            max-width: 1200px;
+            margin: -40px auto 60px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* ================= 职位卡片样式 ================= */
+        .job-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .job-title {
+            font-size: 1.6rem;
+            color: var(--primary-blue);
+            margin: 0;
+        }
+
+        .vacancy-tag {
+            background-color: var(--light-blue);
+            color: var(--accent-blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .info-group h4 {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin: 0 0 12px 0;
+            text-transform: uppercase;
+        }
+
+        .info-group ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+        }
+
+        .info-group li {
+            padding-left: 20px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .info-group li::before {
+            content: '•';
+            color: var(--accent-blue);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight-text {
+            color: #059669;
+            font-weight: 600;
+            background: #d1fae5;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .btn-apply {
+            margin-top: auto;
+            background-color: var(--accent-blue);
+            color: var(--white);
+            border: none;
+            padding: 16px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* ================= 新增：显眼的公司地址卡片 ================= */
+        .location-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px 40px;
+            border-left: 6px solid var(--accent-blue);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .location-icon {
+            font-size: 2rem;
+            margin-right: 20px;
+        }
+
+        .location-details h3 {
+            margin: 0 0 5px 0;
+            color: var(--primary-blue);
+        }
+
+        .location-details p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* ================= 媒体查询：手机端 CSS (Mobile Responsive) ================= */
+        /* 当屏幕宽度小于或等于 768px 时，应用以下样式 */
+        @media (max-width: 768px) {
+            /* 1. 缩小顶部区域的内边距和字体，节省屏幕空间 */
+            .hero {
+                padding: 50px 15px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+
+            /* 2. 调整容器，让卡片不要贴着屏幕边缘 */
+            .container {
+                margin-top: -20px;
+                padding: 0 15px;
+            }
+
+            /* 3. 网格强制变成单列显示（上下堆叠） */
+            .jobs-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            /* 4. 减小卡片内部的间距，让内容更紧凑 */
+            .job-card {
+                padding: 25px 20px;
+            }
+
+            .job-title {
+                font-size: 1.3rem;
+            }
+
+            .job-header {
+                flex-direction: column;
+                gap: 10px;
+                padding-bottom: 15px;
+            }
+
+            /* 5. 调整地址卡片的手机端排版 */
+            .location-card {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+                border-left: none;
+                border-top: 6px solid var(--accent-blue);
+            }
+            
+            .location-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Web Tech Development Co.</h1>
+        <p>Join our dynamic team in Makati City.</p>
+        <div class="contact-badge">
+            Telegram: <a href="https://t.me/modengxian11" target="_blank">@modengxian11</a>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <div class="location-card">
+            <div class="location-icon">📍</div>
+            <div class="location-details">
+                <h3>Company Work Location</h3>
+                <p>Unit 1203, Tech Zone Building, 7071 Malugay St., Makati City, 1203 Metro Manila</p>
+            </div>
+        </div>
+
+        <div class="jobs-grid">
+            <div class="job-card">
+                <div class="job-header">
+                    <h2 class="job-title">Company Driver</h2>
+                    <span class="vacancy-tag">4 Vacancies</span>
+                </div>
+                <div class="info-group">
+                    <h4>Requirements</h4>
+                    <ul>
+                        <li>Filipino Citizen, Male, 20 - 40 years old.</li>
+                        <li>Minimum of 5 years driving experience.</li>
+                        <li>Clean background (NBI Clearance required).</li>
+                        <li>Proficient in speaking English.</li>
+                    </ul>
+                </div>
+                <div class="info-group">
+                    <h4>Details & Compensation</h4>
+                    <ul>
+                        <li><strong>Hours:</strong> 12:00 PM - 8:00 PM (8 hrs/day).</li>
+                        <li><strong>Schedule:</strong> 6 days a week, 1 Day off.</li>
+                        <li><strong>Salary:</strong> <span class="highlight-text">PHP 35,000 / month</span>.</li>
+                        <li>Insurance provided.</li>
+                    </ul>
+                </div>
+                <button class="btn-apply" onclick="window.open('https://t.me/modengxian11', '_blank')">Apply via Telegram</button>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <h2 class="job-title">Administrative Specialist</h2>
+                    <span class="vacancy-tag">2 Vacancies</span>
+                </div>
+                <div class="info-group">
+                    <h4>Requirements</h4>
+                    <ul>
+                        <li>Female, 20 - 28 years old.</li>
+                        <li>Professional appearance. University Degree.</li>
+                        <li>Must be proficient in speaking and writing English.</li>
+                    </ul>
+                </div>
+                <div class="info-group">
+                    <h4>Responsibilities</h4>
+                    <ul>
+                        <li>Manage company visitors and property liaison.</li>
+                        <li>Handle onboarding, offboarding, and dorm allocation.</li>
+                    </ul>
+                </div>
+                <div class="info-group">
+                    <h4>Details & Compensation</h4>
+                    <ul>
+                        <li><strong>Hours:</strong> 12:00 PM - 8:00 PM (8 hrs/day).</li>
+                        <li><strong>Schedule:</strong> 6 days a week, 1 Day off.</li>
+                        <li><strong>Probationary:</strong> PHP 35,000 / month (first 2 months).</li>
+                        <li><strong>Regular Salary:</strong> <span class="highlight-text">PHP 45,000 / month</span>.</li>
+                        <li><strong>Payout:</strong> <span class="highlight-text">Paid 4 times a month (Every Monday)</span>.</li>
+                    </ul>
+                </div>
+                <button class="btn-apply" onclick="window.open('https://t.me/modengxian11', '_blank')">Apply via Telegram</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
